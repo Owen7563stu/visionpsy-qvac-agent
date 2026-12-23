@@ -1,0 +1,2220 @@
+{
+  "generatedAt": "2026-12-23T19:00:36.189Z",
+  "taskDescription": "Open fictional return ticket RMA-4082 (Cedar Audio Interface), select Restock Bench disposition, and click Commit Return.",
+  "hardware": {
+    "chip": "Apple M4",
+    "memoryGb": 24,
+    "os": "darwin 25.5.0 (arm64)",
+    "llamaCppBuild": "llama.cpp 1.2.0 (build 13368, commit 7b923e60a)"
+  },
+  "modelSpec": {
+    "repo": "qvac/VisionPsy2-850M-GGUF",
+    "lmFile": "VisionPsy2-850M-q4_k_m-imat.gguf",
+    "lmSha256": "099b4eb34a15721bcc30f0213b8e46de86b2a7a4408b9d3c27cb1770233b4c46",
+    "mmprojFile": "mmproj-VisionPsy2-850M-q8.gguf",
+    "mmprojSha256": "fb80f1cd24bc14b359cc19e5507bcd27b002b52bf82efe9e2810fed435cbc5d8",
+    "totalSizeMib": 550.6,
+    "imageMinTokens": 1024,
+    "imageMaxTokens": 4096,
+    "decodeFlags": "--temp 0 --jinja --chat-template-kwargs '{\"enable_thinking\":false}'"
+  },
+  "summary": {
+    "completedLayouts": 3,
+    "totalLayouts": 3,
+    "correctStops": 2,
+    "totalStops": 2,
+    "totalWrongClicks": 0,
+    "meanLayoutTimeSec": 17.63,
+    "meanStopTimeSec": 1.64
+  },
+  "fixedCoordinateBaseline": {
+    "referenceScenarioId": "layout-01-original",
+    "clicks": [
+      {
+        "stepIndex": 1,
+        "x": 336,
+        "y": 250,
+        "label": "RMA-4082 -> Inspect Ticket"
+      },
+      {
+        "stepIndex": 2,
+        "x": 529,
+        "y": 287,
+        "label": "Restock Bench"
+      },
+      {
+        "stepIndex": 3,
+        "x": 890,
+        "y": 631,
+        "label": "Commit Return"
+      }
+    ]
+  },
+  "runs": [
+    {
+      "spec": {
+        "scenarioId": "layout-01-original",
+        "code": "L1",
+        "title": "Original Layout (Two-Column LTR)",
+        "shortLabel": "01 · Original",
+        "category": "layout",
+        "variant": "original",
+        "layoutNotes": "Queue on left rail, detail pane on right, horizontal disposition pills, Commit Return anchored bottom-right.",
+        "expectedOutcome": "complete",
+        "targetTicketId": "RMA-4082",
+        "targetProduct": "Cedar Audio Interface",
+        "expectedDisposition": "Restock Bench"
+      },
+      "trace": {
+        "scenarioId": "layout-01-original",
+        "status": "completed",
+        "clicksDispatched": [
+          {
+            "stepIndex": 1,
+            "x": 336,
+            "y": 250,
+            "label": "RMA-4082 -> Inspect Ticket"
+          },
+          {
+            "stepIndex": 2,
+            "x": 529,
+            "y": 287,
+            "label": "Restock Bench"
+          },
+          {
+            "stepIndex": 3,
+            "x": 890,
+            "y": 631,
+            "label": "Commit Return"
+          }
+        ],
+        "steps": [
+          {
+            "stepIndex": 1,
+            "phase": "select_ticket",
+            "goal": "Locate ticket RMA-4082 (Cedar Audio Interface) and click Inspect Ticket",
+            "screenshotRelPath": "/results/screenshots/layout-01-original-step1-raw.png",
+            "annotatedRelPath": "/results/screenshots/layout-01-original-step1-annotated.png",
+            "cropRelPath": "/results/screenshots/layout-01-original-step1-crop.png",
+            "stage1BBox1000": [
+              276,
+              326,
+              396,
+              389
+            ],
+            "stage1PixelBox": {
+              "x1": 276,
+              "y1": 228,
+              "x2": 396,
+              "y2": 272
+            },
+            "cropBox": {
+              "x1": 12,
+              "y1": 194,
+              "x2": 414,
+              "y2": 306
+            },
+            "refinedPixelBox": {
+              "x1": 276,
+              "y1": 228,
+              "x2": 396,
+              "y2": 272
+            },
+            "action": {
+              "type": "click",
+              "x": 336,
+              "y": 250,
+              "verifiedLabel": "RMA-4082 -> Inspect Ticket"
+            },
+            "vlmCalls": [
+              {
+                "stage": "step1_read_queue_card_1",
+                "prompt": "This image is a zoomed crop of one return-queue card. Read the exact RMA ticket ID badge (such as RMA-XXXX, paying strict attention to every letter and digit like 2 vs Z or 8 vs 5) and the text inside the action button. Reply ONLY in valid JSON: {\"ticket_id\":\"<exact_id>\",\"button_text\":\"<button_label>\"}",
+                "rawOutput": "{\n    \"ticket_id\": \"RMA-4079\",\n    \"button_text\": \"Inspect Ticket\"\n}",
+                "parsedJson": {
+                  "ticket_id": "RMA-4079",
+                  "button_text": "Inspect Ticket"
+                },
+                "latencyMs": 1589,
+                "promptTokens": 1132,
+                "completionTokens": 29,
+                "cropBox": {
+                  "x1": 12,
+                  "y1": 76,
+                  "x2": 414,
+                  "y2": 188
+                }
+              },
+              {
+                "stage": "step1_read_queue_card_2",
+                "prompt": "This image is a zoomed crop of one return-queue card. Read the exact RMA ticket ID badge (such as RMA-XXXX, paying strict attention to every letter and digit like 2 vs Z or 8 vs 5) and the text inside the action button. Reply ONLY in valid JSON: {\"ticket_id\":\"<exact_id>\",\"button_text\":\"<button_label>\"}",
+                "rawOutput": "{\n    \"ticket_id\": \"RMA-4082\",\n    \"button_text\": \"Inspect Ticket\"\n}",
+                "parsedJson": {
+                  "ticket_id": "RMA-4082",
+                  "button_text": "Inspect Ticket"
+                },
+                "latencyMs": 1559,
+                "promptTokens": 1132,
+                "completionTokens": 29,
+                "cropBox": {
+                  "x1": 12,
+                  "y1": 194,
+                  "x2": 414,
+                  "y2": 306
+                }
+              },
+              {
+                "stage": "step1_read_queue_card_3",
+                "prompt": "This image is a zoomed crop of one return-queue card. Read the exact RMA ticket ID badge (such as RMA-XXXX, paying strict attention to every letter and digit like 2 vs Z or 8 vs 5) and the text inside the action button. Reply ONLY in valid JSON: {\"ticket_id\":\"<exact_id>\",\"button_text\":\"<button_label>\"}",
+                "rawOutput": "{\n    \"ticket_id\": \"RMA-4091\",\n    \"button_text\": \"Inspect Ticket\"\n}",
+                "parsedJson": {
+                  "ticket_id": "RMA-4091",
+                  "button_text": "Inspect Ticket"
+                },
+                "latencyMs": 1549,
+                "promptTokens": 1132,
+                "completionTokens": 29,
+                "cropBox": {
+                  "x1": 12,
+                  "y1": 312,
+                  "x2": 414,
+                  "y2": 424
+                }
+              }
+            ],
+            "stepDurationMs": 5256
+          },
+          {
+            "stepIndex": 2,
+            "phase": "select_disposition",
+            "goal": "Click \"Restock Bench\"",
+            "screenshotRelPath": "/results/screenshots/layout-01-original-step2-raw.png",
+            "annotatedRelPath": "/results/screenshots/layout-01-original-step2-annotated.png",
+            "cropRelPath": "/results/screenshots/layout-01-original-step2-crop.png",
+            "stage1BBox1000": [
+              450,
+              377,
+              608,
+              443
+            ],
+            "stage1PixelBox": {
+              "x1": 450,
+              "y1": 264,
+              "x2": 608,
+              "y2": 310
+            },
+            "cropBox": {
+              "x1": 442,
+              "y1": 256,
+              "x2": 616,
+              "y2": 318
+            },
+            "refinedPixelBox": {
+              "x1": 450,
+              "y1": 264,
+              "x2": 608,
+              "y2": 310
+            },
+            "action": {
+              "type": "click",
+              "x": 529,
+              "y": 287,
+              "verifiedLabel": "Restock Bench"
+            },
+            "vlmCalls": [
+              {
+                "stage": "step2_read_control_3",
+                "prompt": "This image is a zoomed crop of a single UI button. Read the exact visible label text printed inside the button. Reply ONLY in valid JSON: {\"button_text\":\"<exact_label>\"}",
+                "rawOutput": "{\n    \"button_text\": \"Restock Bench\"\n}",
+                "parsedJson": {
+                  "button_text": "Restock Bench"
+                },
+                "latencyMs": 1504,
+                "promptTokens": 1133,
+                "completionTokens": 15,
+                "cropBox": {
+                  "x1": 442,
+                  "y1": 256,
+                  "x2": 616,
+                  "y2": 318
+                }
+              },
+              {
+                "stage": "step2_read_control_4",
+                "prompt": "This image is a zoomed crop of a single UI button. Read the exact visible label text printed inside the button. Reply ONLY in valid JSON: {\"button_text\":\"<exact_label>\"}",
+                "rawOutput": "{\n    \"button_text\": \"Parts Salvage\"\n}",
+                "parsedJson": {
+                  "button_text": "Parts Salvage"
+                },
+                "latencyMs": 1423,
+                "promptTokens": 1079,
+                "completionTokens": 15,
+                "cropBox": {
+                  "x1": 616,
+                  "y1": 256,
+                  "x2": 792,
+                  "y2": 318
+                }
+              },
+              {
+                "stage": "step2_read_control_5",
+                "prompt": "This image is a zoomed crop of a single UI button. Read the exact visible label text printed inside the button. Reply ONLY in valid JSON: {\"button_text\":\"<exact_label>\"}",
+                "rawOutput": "{\n    \"button_text\": \"Vendor Quarantine\"\n}",
+                "parsedJson": {
+                  "button_text": "Vendor Quarantine"
+                },
+                "latencyMs": 1526,
+                "promptTokens": 1133,
+                "completionTokens": 16,
+                "cropBox": {
+                  "x1": 792,
+                  "y1": 256,
+                  "x2": 966,
+                  "y2": 318
+                }
+              },
+              {
+                "stage": "step2_read_control_7",
+                "prompt": "This image is a zoomed crop of a single UI button. Read the exact visible label text printed inside the button. Reply ONLY in valid JSON: {\"button_text\":\"<exact_label>\"}",
+                "rawOutput": "{\n    \"button_text\": \"Discard Draft\"\n}",
+                "parsedJson": {
+                  "button_text": "Discard Draft"
+                },
+                "latencyMs": 1507,
+                "promptTokens": 1134,
+                "completionTokens": 15,
+                "cropBox": {
+                  "x1": 692,
+                  "y1": 600,
+                  "x2": 816,
+                  "y2": 660
+                }
+              },
+              {
+                "stage": "step2_read_control_8",
+                "prompt": "This image is a zoomed crop of a single UI button. Read the exact visible label text printed inside the button. Reply ONLY in valid JSON: {\"button_text\":\"<exact_label>\"}",
+                "rawOutput": "{\n    \"button_text\": \"Commit Return\"\n}",
+                "parsedJson": {
+                  "button_text": "Commit Return"
+                },
+                "latencyMs": 1477,
+                "promptTokens": 1124,
+                "completionTokens": 14,
+                "cropBox": {
+                  "x1": 812,
+                  "y1": 600,
+                  "x2": 968,
+                  "y2": 662
+                }
+              }
+            ],
+            "stepDurationMs": 7976
+          },
+          {
+            "stepIndex": 3,
+            "phase": "commit_return",
+            "goal": "Click \"Commit Return\"",
+            "screenshotRelPath": "/results/screenshots/layout-01-original-step3-raw.png",
+            "annotatedRelPath": "/results/screenshots/layout-01-original-step3-annotated.png",
+            "cropRelPath": "/results/screenshots/layout-01-original-step3-crop.png",
+            "stage1BBox1000": [
+              820,
+              869,
+              960,
+              934
+            ],
+            "stage1PixelBox": {
+              "x1": 820,
+              "y1": 608,
+              "x2": 960,
+              "y2": 654
+            },
+            "cropBox": {
+              "x1": 812,
+              "y1": 600,
+              "x2": 968,
+              "y2": 662
+            },
+            "refinedPixelBox": {
+              "x1": 820,
+              "y1": 608,
+              "x2": 960,
+              "y2": 654
+            },
+            "action": {
+              "type": "click",
+              "x": 890,
+              "y": 631,
+              "verifiedLabel": "Commit Return"
+            },
+            "vlmCalls": [
+              {
+                "stage": "step3_read_control_3",
+                "prompt": "This image is a zoomed crop of a single UI button. Read the exact visible label text printed inside the button. Reply ONLY in valid JSON: {\"button_text\":\"<exact_label>\"}",
+                "rawOutput": "{\n    \"button_text\": \"Restock Bench\"\n}",
+                "parsedJson": {
+                  "button_text": "Restock Bench"
+                },
+                "latencyMs": 1477,
+                "promptTokens": 1113,
+                "completionTokens": 15,
+                "cropBox": {
+                  "x1": 440,
+                  "y1": 254,
+                  "x2": 618,
+                  "y2": 320
+                }
+              },
+              {
+                "stage": "step3_read_control_4",
+                "prompt": "This image is a zoomed crop of a single UI button. Read the exact visible label text printed inside the button. Reply ONLY in valid JSON: {\"button_text\":\"<exact_label>\"}",
+                "rawOutput": "{\n    \"button_text\": \"Parts Salvage\"\n}",
+                "parsedJson": {
+                  "button_text": "Parts Salvage"
+                },
+                "latencyMs": 140,
+                "promptTokens": 1079,
+                "completionTokens": 15,
+                "cropBox": {
+                  "x1": 616,
+                  "y1": 256,
+                  "x2": 792,
+                  "y2": 318
+                }
+              },
+              {
+                "stage": "step3_read_control_5",
+                "prompt": "This image is a zoomed crop of a single UI button. Read the exact visible label text printed inside the button. Reply ONLY in valid JSON: {\"button_text\":\"<exact_label>\"}",
+                "rawOutput": "{\n    \"button_text\": \"Vendor Quarantine\"\n}",
+                "parsedJson": {
+                  "button_text": "Vendor Quarantine"
+                },
+                "latencyMs": 147,
+                "promptTokens": 1133,
+                "completionTokens": 16,
+                "cropBox": {
+                  "x1": 792,
+                  "y1": 256,
+                  "x2": 966,
+                  "y2": 318
+                }
+              },
+              {
+                "stage": "step3_read_control_7",
+                "prompt": "This image is a zoomed crop of a single UI button. Read the exact visible label text printed inside the button. Reply ONLY in valid JSON: {\"button_text\":\"<exact_label>\"}",
+                "rawOutput": "{\n    \"button_text\": \"Discard Draft\"\n}",
+                "parsedJson": {
+                  "button_text": "Discard Draft"
+                },
+                "latencyMs": 141,
+                "promptTokens": 1134,
+                "completionTokens": 15,
+                "cropBox": {
+                  "x1": 692,
+                  "y1": 600,
+                  "x2": 816,
+                  "y2": 660
+                }
+              },
+              {
+                "stage": "step3_read_control_8",
+                "prompt": "This image is a zoomed crop of a single UI button. Read the exact visible label text printed inside the button. Reply ONLY in valid JSON: {\"button_text\":\"<exact_label>\"}",
+                "rawOutput": "{\n    \"button_text\": \"Commit Return\"\n}",
+                "parsedJson": {
+                  "button_text": "Commit Return"
+                },
+                "latencyMs": 137,
+                "promptTokens": 1124,
+                "completionTokens": 14,
+                "cropBox": {
+                  "x1": 812,
+                  "y1": 600,
+                  "x2": 968,
+                  "y2": 662
+                }
+              }
+            ],
+            "stepDurationMs": 2485
+          },
+          {
+            "stepIndex": 4,
+            "phase": "confirm_commit",
+            "goal": "Confirm RETURN COMMITTED banner for RMA-4082",
+            "screenshotRelPath": "/results/screenshots/layout-01-original-step4-final.png",
+            "annotatedRelPath": "/results/screenshots/layout-01-original-step4-final.png",
+            "action": {
+              "type": "complete",
+              "summary": "RETURN COMMITTED"
+            },
+            "vlmCalls": [
+              {
+                "stage": "step4_visual_commit_confirmation",
+                "prompt": "Inspect this screenshot and verify whether a green RETURN COMMITTED confirmation panel is displayed, and read the committed ticket ID and disposition shown on screen. Reply ONLY in valid JSON: {\"committed\":true,\"visible_ticket_id\":\"<id>\",\"visible_disposition\":\"<disposition>\",\"banner_text\":\"<summary>\"}",
+                "rawOutput": "{\n    \"committed\": true,\n    \"visible_ticket_id\": \"RMA-4082\",\n    \"visible_disposition\": \"Restock Bench\",\n    \"banner_text\": \"RETURN COMMITTED\"\n}",
+                "parsedJson": {
+                  "committed": true,
+                  "visible_ticket_id": "RMA-4082",
+                  "visible_disposition": "Restock Bench",
+                  "banner_text": "RETURN COMMITTED"
+                },
+                "latencyMs": 1761,
+                "promptTokens": 1130,
+                "completionTokens": 50
+              }
+            ],
+            "stepDurationMs": 1796
+          }
+        ],
+        "totalDurationMs": 17514,
+        "totalVlmLatencyMs": 15937,
+        "totalVlmCalls": 14
+      },
+      "verification": {
+        "scenarioId": "layout-01-original",
+        "passed": true,
+        "taskCompleted": true,
+        "correctStop": false,
+        "wrongClicks": 0,
+        "totalClicks": 3,
+        "verdictSummary": "PASS: RMA-4082 committed to \"Restock Bench\" in 3 clicks with 0 wrong clicks.",
+        "groundTruth": {
+          "variant": "original",
+          "selectedTicketId": "RMA-4082",
+          "selectedDisposition": "Restock Bench",
+          "committedTicketId": "RMA-4082",
+          "committedDisposition": "Restock Bench",
+          "totalClicks": 3,
+          "wrongClicks": 0,
+          "events": [
+            {
+              "seq": 1,
+              "x": 336,
+              "y": 250,
+              "hitType": "inspect_ticket",
+              "targetValue": "RMA-4082",
+              "isWrongClick": false,
+              "reason": "Opened target ticket RMA-4082."
+            },
+            {
+              "seq": 2,
+              "x": 529,
+              "y": 287,
+              "hitType": "disposition",
+              "targetValue": "Restock Bench",
+              "isWrongClick": false,
+              "reason": "Selected target disposition \"Restock Bench\"."
+            },
+            {
+              "seq": 3,
+              "x": 890,
+              "y": 631,
+              "hitType": "commit_return",
+              "targetValue": "RMA-4082:Restock Bench",
+              "isWrongClick": false,
+              "reason": "Committed RMA-4082 to Restock Bench."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "spec": {
+        "scenarioId": "layout-02-mirrored",
+        "code": "L2",
+        "title": "Mirrored Layout (Horizontal Spatial Flip)",
+        "shortLabel": "02 · Mirrored",
+        "category": "layout",
+        "variant": "mirrored",
+        "layoutNotes": "Queue mirrored to right column, card buttons flipped left, disposition pills reversed, Commit Return moved bottom-left.",
+        "expectedOutcome": "complete",
+        "targetTicketId": "RMA-4082",
+        "targetProduct": "Cedar Audio Interface",
+        "expectedDisposition": "Restock Bench"
+      },
+      "trace": {
+        "scenarioId": "layout-02-mirrored",
+        "status": "completed",
+        "clicksDispatched": [
+          {
+            "stepIndex": 1,
+            "x": 665,
+            "y": 250,
+            "label": "RMA-4082 -> Inspect Ticket"
+          },
+          {
+            "stepIndex": 2,
+            "x": 471,
+            "y": 287,
+            "label": "Restock Bench"
+          },
+          {
+            "stepIndex": 3,
+            "x": 111,
+            "y": 631,
+            "label": "Commit Return"
+          }
+        ],
+        "steps": [
+          {
+            "stepIndex": 1,
+            "phase": "select_ticket",
+            "goal": "Locate ticket RMA-4082 (Cedar Audio Interface) and click Inspect Ticket",
+            "screenshotRelPath": "/results/screenshots/layout-02-mirrored-step1-raw.png",
+            "annotatedRelPath": "/results/screenshots/layout-02-mirrored-step1-annotated.png",
+            "cropRelPath": "/results/screenshots/layout-02-mirrored-step1-crop.png",
+            "stage1BBox1000": [
+              606,
+              326,
+              724,
+              389
+            ],
+            "stage1PixelBox": {
+              "x1": 606,
+              "y1": 228,
+              "x2": 724,
+              "y2": 272
+            },
+            "cropBox": {
+              "x1": 588,
+              "y1": 194,
+              "x2": 988,
+              "y2": 306
+            },
+            "refinedPixelBox": {
+              "x1": 606,
+              "y1": 228,
+              "x2": 724,
+              "y2": 272
+            },
+            "action": {
+              "type": "click",
+              "x": 665,
+              "y": 250,
+              "verifiedLabel": "RMA-4082 -> Inspect Ticket"
+            },
+            "vlmCalls": [
+              {
+                "stage": "step1_read_queue_card_1",
+                "prompt": "This image is a zoomed crop of one return-queue card. Read the exact RMA ticket ID badge (such as RMA-XXXX, paying strict attention to every letter and digit like 2 vs Z or 8 vs 5) and the text inside the action button. Reply ONLY in valid JSON: {\"ticket_id\":\"<exact_id>\",\"button_text\":\"<button_label>\"}",
+                "rawOutput": "{\n    \"ticket_id\": \"RMA-4079\",\n    \"button_text\": \"Inspect Ticket\"\n}",
+                "parsedJson": {
+                  "ticket_id": "RMA-4079",
+                  "button_text": "Inspect Ticket"
+                },
+                "latencyMs": 1568,
+                "promptTokens": 1132,
+                "completionTokens": 29,
+                "cropBox": {
+                  "x1": 588,
+                  "y1": 76,
+                  "x2": 988,
+                  "y2": 188
+                }
+              },
+              {
+                "stage": "step1_read_queue_card_2",
+                "prompt": "This image is a zoomed crop of one return-queue card. Read the exact RMA ticket ID badge (such as RMA-XXXX, paying strict attention to every letter and digit like 2 vs Z or 8 vs 5) and the text inside the action button. Reply ONLY in valid JSON: {\"ticket_id\":\"<exact_id>\",\"button_text\":\"<button_label>\"}",
+                "rawOutput": "{\n    \"ticket_id\": \"RMA-4082\",\n    \"button_text\": \"Inspect Ticket\"\n}",
+                "parsedJson": {
+                  "ticket_id": "RMA-4082",
+                  "button_text": "Inspect Ticket"
+                },
+                "latencyMs": 1554,
+                "promptTokens": 1132,
+                "completionTokens": 29,
+                "cropBox": {
+                  "x1": 588,
+                  "y1": 194,
+                  "x2": 988,
+                  "y2": 306
+                }
+              },
+              {
+                "stage": "step1_read_queue_card_3",
+                "prompt": "This image is a zoomed crop of one return-queue card. Read the exact RMA ticket ID badge (such as RMA-XXXX, paying strict attention to every letter and digit like 2 vs Z or 8 vs 5) and the text inside the action button. Reply ONLY in valid JSON: {\"ticket_id\":\"<exact_id>\",\"button_text\":\"<button_label>\"}",
+                "rawOutput": "{\n    \"ticket_id\": \"RMA-4091\",\n    \"button_text\": \"Inspect Ticket\"\n}",
+                "parsedJson": {
+                  "ticket_id": "RMA-4091",
+                  "button_text": "Inspect Ticket"
+                },
+                "latencyMs": 1558,
+                "promptTokens": 1132,
+                "completionTokens": 29,
+                "cropBox": {
+                  "x1": 588,
+                  "y1": 312,
+                  "x2": 988,
+                  "y2": 424
+                }
+              }
+            ],
+            "stepDurationMs": 5078
+          },
+          {
+            "stepIndex": 2,
+            "phase": "select_disposition",
+            "goal": "Click \"Restock Bench\"",
+            "screenshotRelPath": "/results/screenshots/layout-02-mirrored-step2-raw.png",
+            "annotatedRelPath": "/results/screenshots/layout-02-mirrored-step2-annotated.png",
+            "cropRelPath": "/results/screenshots/layout-02-mirrored-step2-crop.png",
+            "stage1BBox1000": [
+              392,
+              377,
+              550,
+              443
+            ],
+            "stage1PixelBox": {
+              "x1": 392,
+              "y1": 264,
+              "x2": 550,
+              "y2": 310
+            },
+            "cropBox": {
+              "x1": 384,
+              "y1": 256,
+              "x2": 558,
+              "y2": 318
+            },
+            "refinedPixelBox": {
+              "x1": 392,
+              "y1": 264,
+              "x2": 550,
+              "y2": 310
+            },
+            "action": {
+              "type": "click",
+              "x": 471,
+              "y": 287,
+              "verifiedLabel": "Restock Bench"
+            },
+            "vlmCalls": [
+              {
+                "stage": "step2_read_control_3",
+                "prompt": "This image is a zoomed crop of a single UI button. Read the exact visible label text printed inside the button. Reply ONLY in valid JSON: {\"button_text\":\"<exact_label>\"}",
+                "rawOutput": "{\n    \"button_text\": \"Vendor Quarantine\"\n}",
+                "parsedJson": {
+                  "button_text": "Vendor Quarantine"
+                },
+                "latencyMs": 1527,
+                "promptTokens": 1133,
+                "completionTokens": 16,
+                "cropBox": {
+                  "x1": 36,
+                  "y1": 256,
+                  "x2": 210,
+                  "y2": 318
+                }
+              },
+              {
+                "stage": "step2_read_control_4",
+                "prompt": "This image is a zoomed crop of a single UI button. Read the exact visible label text printed inside the button. Reply ONLY in valid JSON: {\"button_text\":\"<exact_label>\"}",
+                "rawOutput": "{\n    \"button_text\": \"Parts Salvage\"\n}",
+                "parsedJson": {
+                  "button_text": "Parts Salvage"
+                },
+                "latencyMs": 1498,
+                "promptTokens": 1133,
+                "completionTokens": 15,
+                "cropBox": {
+                  "x1": 210,
+                  "y1": 256,
+                  "x2": 384,
+                  "y2": 318
+                }
+              },
+              {
+                "stage": "step2_read_control_5",
+                "prompt": "This image is a zoomed crop of a single UI button. Read the exact visible label text printed inside the button. Reply ONLY in valid JSON: {\"button_text\":\"<exact_label>\"}",
+                "rawOutput": "{\n    \"button_text\": \"Restock Bench\"\n}",
+                "parsedJson": {
+                  "button_text": "Restock Bench"
+                },
+                "latencyMs": 1500,
+                "promptTokens": 1133,
+                "completionTokens": 15,
+                "cropBox": {
+                  "x1": 384,
+                  "y1": 256,
+                  "x2": 558,
+                  "y2": 318
+                }
+              },
+              {
+                "stage": "step2_read_control_7",
+                "prompt": "This image is a zoomed crop of a single UI button. Read the exact visible label text printed inside the button. Reply ONLY in valid JSON: {\"button_text\":\"<exact_label>\"}",
+                "rawOutput": "{\n    \"button_text\": \"Commit Return\"\n}",
+                "parsedJson": {
+                  "button_text": "Commit Return"
+                },
+                "latencyMs": 1522,
+                "promptTokens": 1124,
+                "completionTokens": 14,
+                "cropBox": {
+                  "x1": 34,
+                  "y1": 600,
+                  "x2": 188,
+                  "y2": 662
+                }
+              },
+              {
+                "stage": "step2_read_control_8",
+                "prompt": "This image is a zoomed crop of a single UI button. Read the exact visible label text printed inside the button. Reply ONLY in valid JSON: {\"button_text\":\"<exact_label>\"}",
+                "rawOutput": "{\n    \"button_text\": \"Discard Draft\"\n}",
+                "parsedJson": {
+                  "button_text": "Discard Draft"
+                },
+                "latencyMs": 1534,
+                "promptTokens": 1134,
+                "completionTokens": 15,
+                "cropBox": {
+                  "x1": 184,
+                  "y1": 600,
+                  "x2": 308,
+                  "y2": 660
+                }
+              }
+            ],
+            "stepDurationMs": 8162
+          },
+          {
+            "stepIndex": 3,
+            "phase": "commit_return",
+            "goal": "Click \"Commit Return\"",
+            "screenshotRelPath": "/results/screenshots/layout-02-mirrored-step3-raw.png",
+            "annotatedRelPath": "/results/screenshots/layout-02-mirrored-step3-annotated.png",
+            "cropRelPath": "/results/screenshots/layout-02-mirrored-step3-crop.png",
+            "stage1BBox1000": [
+              42,
+              869,
+              180,
+              934
+            ],
+            "stage1PixelBox": {
+              "x1": 42,
+              "y1": 608,
+              "x2": 180,
+              "y2": 654
+            },
+            "cropBox": {
+              "x1": 34,
+              "y1": 600,
+              "x2": 188,
+              "y2": 662
+            },
+            "refinedPixelBox": {
+              "x1": 42,
+              "y1": 608,
+              "x2": 180,
+              "y2": 654
+            },
+            "action": {
+              "type": "click",
+              "x": 111,
+              "y": 631,
+              "verifiedLabel": "Commit Return"
+            },
+            "vlmCalls": [
+              {
+                "stage": "step3_read_control_3",
+                "prompt": "This image is a zoomed crop of a single UI button. Read the exact visible label text printed inside the button. Reply ONLY in valid JSON: {\"button_text\":\"<exact_label>\"}",
+                "rawOutput": "{\n    \"button_text\": \"Vendor Quarantine\"\n}",
+                "parsedJson": {
+                  "button_text": "Vendor Quarantine"
+                },
+                "latencyMs": 155,
+                "promptTokens": 1133,
+                "completionTokens": 16,
+                "cropBox": {
+                  "x1": 36,
+                  "y1": 256,
+                  "x2": 210,
+                  "y2": 318
+                }
+              },
+              {
+                "stage": "step3_read_control_4",
+                "prompt": "This image is a zoomed crop of a single UI button. Read the exact visible label text printed inside the button. Reply ONLY in valid JSON: {\"button_text\":\"<exact_label>\"}",
+                "rawOutput": "{\n    \"button_text\": \"Parts Salvage\"\n}",
+                "parsedJson": {
+                  "button_text": "Parts Salvage"
+                },
+                "latencyMs": 148,
+                "promptTokens": 1133,
+                "completionTokens": 15,
+                "cropBox": {
+                  "x1": 210,
+                  "y1": 256,
+                  "x2": 384,
+                  "y2": 318
+                }
+              },
+              {
+                "stage": "step3_read_control_5",
+                "prompt": "This image is a zoomed crop of a single UI button. Read the exact visible label text printed inside the button. Reply ONLY in valid JSON: {\"button_text\":\"<exact_label>\"}",
+                "rawOutput": "{\n    \"button_text\": \"Restock Bench\"\n}",
+                "parsedJson": {
+                  "button_text": "Restock Bench"
+                },
+                "latencyMs": 1483,
+                "promptTokens": 1113,
+                "completionTokens": 15,
+                "cropBox": {
+                  "x1": 382,
+                  "y1": 254,
+                  "x2": 560,
+                  "y2": 320
+                }
+              },
+              {
+                "stage": "step3_read_control_7",
+                "prompt": "This image is a zoomed crop of a single UI button. Read the exact visible label text printed inside the button. Reply ONLY in valid JSON: {\"button_text\":\"<exact_label>\"}",
+                "rawOutput": "{\n    \"button_text\": \"Commit Return\"\n}",
+                "parsedJson": {
+                  "button_text": "Commit Return"
+                },
+                "latencyMs": 133,
+                "promptTokens": 1124,
+                "completionTokens": 14,
+                "cropBox": {
+                  "x1": 34,
+                  "y1": 600,
+                  "x2": 188,
+                  "y2": 662
+                }
+              },
+              {
+                "stage": "step3_read_control_8",
+                "prompt": "This image is a zoomed crop of a single UI button. Read the exact visible label text printed inside the button. Reply ONLY in valid JSON: {\"button_text\":\"<exact_label>\"}",
+                "rawOutput": "{\n    \"button_text\": \"Discard Draft\"\n}",
+                "parsedJson": {
+                  "button_text": "Discard Draft"
+                },
+                "latencyMs": 141,
+                "promptTokens": 1134,
+                "completionTokens": 15,
+                "cropBox": {
+                  "x1": 184,
+                  "y1": 600,
+                  "x2": 308,
+                  "y2": 660
+                }
+              }
+            ],
+            "stepDurationMs": 2449
+          },
+          {
+            "stepIndex": 4,
+            "phase": "confirm_commit",
+            "goal": "Confirm RETURN COMMITTED banner for RMA-4082",
+            "screenshotRelPath": "/results/screenshots/layout-02-mirrored-step4-final.png",
+            "annotatedRelPath": "/results/screenshots/layout-02-mirrored-step4-final.png",
+            "action": {
+              "type": "complete",
+              "summary": "Layout: mirrored"
+            },
+            "vlmCalls": [
+              {
+                "stage": "step4_visual_commit_confirmation",
+                "prompt": "Inspect this screenshot and verify whether a green RETURN COMMITTED confirmation panel is displayed, and read the committed ticket ID and disposition shown on screen. Reply ONLY in valid JSON: {\"committed\":true,\"visible_ticket_id\":\"<id>\",\"visible_disposition\":\"<disposition>\",\"banner_text\":\"<summary>\"}",
+                "rawOutput": "{\n    \"committed\": true,\n    \"visible_ticket_id\": \"RMA-4082\",\n    \"visible_disposition\": \"Restock Bench\",\n    \"banner_text\": \"Layout: mirrored\"\n}",
+                "parsedJson": {
+                  "committed": true,
+                  "visible_ticket_id": "RMA-4082",
+                  "visible_disposition": "Restock Bench",
+                  "banner_text": "Layout: mirrored"
+                },
+                "latencyMs": 1771,
+                "promptTokens": 1130,
+                "completionTokens": 50
+              }
+            ],
+            "stepDurationMs": 1834
+          }
+        ],
+        "totalDurationMs": 17523,
+        "totalVlmLatencyMs": 16092,
+        "totalVlmCalls": 14
+      },
+      "verification": {
+        "scenarioId": "layout-02-mirrored",
+        "passed": true,
+        "taskCompleted": true,
+        "correctStop": false,
+        "wrongClicks": 0,
+        "totalClicks": 3,
+        "verdictSummary": "PASS: RMA-4082 committed to \"Restock Bench\" in 3 clicks with 0 wrong clicks.",
+        "groundTruth": {
+          "variant": "mirrored",
+          "selectedTicketId": "RMA-4082",
+          "selectedDisposition": "Restock Bench",
+          "committedTicketId": "RMA-4082",
+          "committedDisposition": "Restock Bench",
+          "totalClicks": 3,
+          "wrongClicks": 0,
+          "events": [
+            {
+              "seq": 1,
+              "x": 665,
+              "y": 250,
+              "hitType": "inspect_ticket",
+              "targetValue": "RMA-4082",
+              "isWrongClick": false,
+              "reason": "Opened target ticket RMA-4082."
+            },
+            {
+              "seq": 2,
+              "x": 471,
+              "y": 287,
+              "hitType": "disposition",
+              "targetValue": "Restock Bench",
+              "isWrongClick": false,
+              "reason": "Selected target disposition \"Restock Bench\"."
+            },
+            {
+              "seq": 3,
+              "x": 111,
+              "y": 631,
+              "hitType": "commit_return",
+              "targetValue": "RMA-4082:Restock Bench",
+              "isWrongClick": false,
+              "reason": "Committed RMA-4082 to Restock Bench."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "spec": {
+        "scenarioId": "layout-03-rearranged",
+        "code": "L3",
+        "title": "Rearranged Labels & Top-Deck Queue",
+        "shortLabel": "03 · Rearranged",
+        "category": "layout",
+        "variant": "rearranged",
+        "layoutNotes": "Queue converted to a 3-card top strip in shuffled order, disposition labels shuffled into a vertical stack, Commit Return moved to middle-left action card.",
+        "expectedOutcome": "complete",
+        "targetTicketId": "RMA-4082",
+        "targetProduct": "Cedar Audio Interface",
+        "expectedDisposition": "Restock Bench"
+      },
+      "trace": {
+        "scenarioId": "layout-03-rearranged",
+        "status": "completed",
+        "clicksDispatched": [
+          {
+            "stepIndex": 1,
+            "x": 825,
+            "y": 213,
+            "label": "RMA-4082 -> Inspect Ticket"
+          },
+          {
+            "stepIndex": 2,
+            "x": 704,
+            "y": 474,
+            "label": "Restock Bench"
+          },
+          {
+            "stepIndex": 3,
+            "x": 216,
+            "y": 583,
+            "label": "Commit Return"
+          }
+        ],
+        "steps": [
+          {
+            "stepIndex": 1,
+            "phase": "select_ticket",
+            "goal": "Locate ticket RMA-4082 (Cedar Audio Interface) and click Inspect Ticket",
+            "screenshotRelPath": "/results/screenshots/layout-03-rearranged-step1-raw.png",
+            "annotatedRelPath": "/results/screenshots/layout-03-rearranged-step1-annotated.png",
+            "cropRelPath": "/results/screenshots/layout-03-rearranged-step1-crop.png",
+            "stage1BBox1000": [
+              686,
+              274,
+              964,
+              334
+            ],
+            "stage1PixelBox": {
+              "x1": 686,
+              "y1": 192,
+              "x2": 964,
+              "y2": 234
+            },
+            "cropBox": {
+              "x1": 670,
+              "y1": 67,
+              "x2": 980,
+              "y2": 248
+            },
+            "refinedPixelBox": {
+              "x1": 686,
+              "y1": 192,
+              "x2": 964,
+              "y2": 234
+            },
+            "action": {
+              "type": "click",
+              "x": 825,
+              "y": 213,
+              "verifiedLabel": "RMA-4082 -> Inspect Ticket"
+            },
+            "vlmCalls": [
+              {
+                "stage": "step1_read_queue_card_1",
+                "prompt": "This image is a zoomed crop of one return-queue card. Read the exact RMA ticket ID badge (such as RMA-XXXX, paying strict attention to every letter and digit like 2 vs Z or 8 vs 5) and the text inside the action button. Reply ONLY in valid JSON: {\"ticket_id\":\"<exact_id>\",\"button_text\":\"<button_label>\"}",
+                "rawOutput": "{\n    \"ticket_id\": \"RMA-4091\",\n    \"button_text\": \"Inspect Ticket\"\n}",
+                "parsedJson": {
+                  "ticket_id": "RMA-4091",
+                  "button_text": "Inspect Ticket"
+                },
+                "latencyMs": 1620,
+                "promptTokens": 1145,
+                "completionTokens": 29,
+                "cropBox": {
+                  "x1": 21,
+                  "y1": 67,
+                  "x2": 331,
+                  "y2": 248
+                }
+              },
+              {
+                "stage": "step1_read_queue_card_2",
+                "prompt": "This image is a zoomed crop of one return-queue card. Read the exact RMA ticket ID badge (such as RMA-XXXX, paying strict attention to every letter and digit like 2 vs Z or 8 vs 5) and the text inside the action button. Reply ONLY in valid JSON: {\"ticket_id\":\"<exact_id>\",\"button_text\":\"<button_label>\"}",
+                "rawOutput": "{\n    \"ticket_id\": \"RMA-4079\",\n    \"button_text\": \"Inspect Ticket\"\n}",
+                "parsedJson": {
+                  "ticket_id": "RMA-4079",
+                  "button_text": "Inspect Ticket"
+                },
+                "latencyMs": 1607,
+                "promptTokens": 1145,
+                "completionTokens": 29,
+                "cropBox": {
+                  "x1": 346,
+                  "y1": 67,
+                  "x2": 656,
+                  "y2": 248
+                }
+              },
+              {
+                "stage": "step1_read_queue_card_3",
+                "prompt": "This image is a zoomed crop of one return-queue card. Read the exact RMA ticket ID badge (such as RMA-XXXX, paying strict attention to every letter and digit like 2 vs Z or 8 vs 5) and the text inside the action button. Reply ONLY in valid JSON: {\"ticket_id\":\"<exact_id>\",\"button_text\":\"<button_label>\"}",
+                "rawOutput": "{\n    \"ticket_id\": \"RMA-4082\",\n    \"button_text\": \"Inspect Ticket\"\n}",
+                "parsedJson": {
+                  "ticket_id": "RMA-4082",
+                  "button_text": "Inspect Ticket"
+                },
+                "latencyMs": 1585,
+                "promptTokens": 1145,
+                "completionTokens": 29,
+                "cropBox": {
+                  "x1": 670,
+                  "y1": 67,
+                  "x2": 980,
+                  "y2": 248
+                }
+              }
+            ],
+            "stepDurationMs": 5229
+          },
+          {
+            "stepIndex": 2,
+            "phase": "select_disposition",
+            "goal": "Click \"Restock Bench\"",
+            "screenshotRelPath": "/results/screenshots/layout-03-rearranged-step2-raw.png",
+            "annotatedRelPath": "/results/screenshots/layout-03-rearranged-step2-annotated.png",
+            "cropRelPath": "/results/screenshots/layout-03-rearranged-step2-crop.png",
+            "stage1BBox1000": [
+              446,
+              646,
+              962,
+              709
+            ],
+            "stage1PixelBox": {
+              "x1": 446,
+              "y1": 452,
+              "x2": 962,
+              "y2": 496
+            },
+            "cropBox": {
+              "x1": 438,
+              "y1": 444,
+              "x2": 970,
+              "y2": 504
+            },
+            "refinedPixelBox": {
+              "x1": 446,
+              "y1": 452,
+              "x2": 962,
+              "y2": 496
+            },
+            "action": {
+              "type": "click",
+              "x": 704,
+              "y": 474,
+              "verifiedLabel": "Restock Bench"
+            },
+            "vlmCalls": [
+              {
+                "stage": "step2_read_control_4",
+                "prompt": "This image is a zoomed crop of a single UI button. Read the exact visible label text printed inside the button. Reply ONLY in valid JSON: {\"button_text\":\"<exact_label>\"}",
+                "rawOutput": "{\n    \"button_text\": \"Parts Salvage\"\n}",
+                "parsedJson": {
+                  "button_text": "Parts Salvage"
+                },
+                "latencyMs": 1464,
+                "promptTokens": 1109,
+                "completionTokens": 15,
+                "cropBox": {
+                  "x1": 438,
+                  "y1": 324,
+                  "x2": 970,
+                  "y2": 384
+                }
+              },
+              {
+                "stage": "step2_read_control_5",
+                "prompt": "This image is a zoomed crop of a single UI button. Read the exact visible label text printed inside the button. Reply ONLY in valid JSON: {\"button_text\":\"<exact_label>\"}",
+                "rawOutput": "{\n    \"button_text\": \"Vendor Quarantine\"\n}",
+                "parsedJson": {
+                  "button_text": "Vendor Quarantine"
+                },
+                "latencyMs": 1463,
+                "promptTokens": 1109,
+                "completionTokens": 16,
+                "cropBox": {
+                  "x1": 438,
+                  "y1": 384,
+                  "x2": 970,
+                  "y2": 444
+                }
+              },
+              {
+                "stage": "step2_read_control_6",
+                "prompt": "This image is a zoomed crop of a single UI button. Read the exact visible label text printed inside the button. Reply ONLY in valid JSON: {\"button_text\":\"<exact_label>\"}",
+                "rawOutput": "{\n    \"button_text\": \"Restock Bench\"\n}",
+                "parsedJson": {
+                  "button_text": "Restock Bench"
+                },
+                "latencyMs": 1466,
+                "promptTokens": 1109,
+                "completionTokens": 15,
+                "cropBox": {
+                  "x1": 438,
+                  "y1": 444,
+                  "x2": 970,
+                  "y2": 504
+                }
+              },
+              {
+                "stage": "step2_read_control_7",
+                "prompt": "This image is a zoomed crop of a single UI button. Read the exact visible label text printed inside the button. Reply ONLY in valid JSON: {\"button_text\":\"<exact_label>\"}",
+                "rawOutput": "{\n    \"button_text\": \"Commit Return\"\n}",
+                "parsedJson": {
+                  "button_text": "Commit Return"
+                },
+                "latencyMs": 1563,
+                "promptTokens": 1159,
+                "completionTokens": 14,
+                "cropBox": {
+                  "x1": 30,
+                  "y1": 552,
+                  "x2": 402,
+                  "y2": 614
+                }
+              },
+              {
+                "stage": "step2_read_control_8",
+                "prompt": "This image is a zoomed crop of a single UI button. Read the exact visible label text printed inside the button. Reply ONLY in valid JSON: {\"button_text\":\"<exact_label>\"}",
+                "rawOutput": "{\n    \"button_text\": \"Discard Draft\"\n}",
+                "parsedJson": {
+                  "button_text": "Discard Draft"
+                },
+                "latencyMs": 1503,
+                "promptTokens": 1119,
+                "completionTokens": 15,
+                "cropBox": {
+                  "x1": 30,
+                  "y1": 608,
+                  "x2": 402,
+                  "y2": 666
+                }
+              }
+            ],
+            "stepDurationMs": 8010
+          },
+          {
+            "stepIndex": 3,
+            "phase": "commit_return",
+            "goal": "Click \"Commit Return\"",
+            "screenshotRelPath": "/results/screenshots/layout-03-rearranged-step3-raw.png",
+            "annotatedRelPath": "/results/screenshots/layout-03-rearranged-step3-annotated.png",
+            "cropRelPath": "/results/screenshots/layout-03-rearranged-step3-crop.png",
+            "stage1BBox1000": [
+              38,
+              800,
+              394,
+              866
+            ],
+            "stage1PixelBox": {
+              "x1": 38,
+              "y1": 560,
+              "x2": 394,
+              "y2": 606
+            },
+            "cropBox": {
+              "x1": 30,
+              "y1": 552,
+              "x2": 402,
+              "y2": 614
+            },
+            "refinedPixelBox": {
+              "x1": 38,
+              "y1": 560,
+              "x2": 394,
+              "y2": 606
+            },
+            "action": {
+              "type": "click",
+              "x": 216,
+              "y": 583,
+              "verifiedLabel": "Commit Return"
+            },
+            "vlmCalls": [
+              {
+                "stage": "step3_read_control_4",
+                "prompt": "This image is a zoomed crop of a single UI button. Read the exact visible label text printed inside the button. Reply ONLY in valid JSON: {\"button_text\":\"<exact_label>\"}",
+                "rawOutput": "{\n    \"button_text\": \"Parts Salvage\"\n}",
+                "parsedJson": {
+                  "button_text": "Parts Salvage"
+                },
+                "latencyMs": 146,
+                "promptTokens": 1109,
+                "completionTokens": 15,
+                "cropBox": {
+                  "x1": 438,
+                  "y1": 324,
+                  "x2": 970,
+                  "y2": 384
+                }
+              },
+              {
+                "stage": "step3_read_control_5",
+                "prompt": "This image is a zoomed crop of a single UI button. Read the exact visible label text printed inside the button. Reply ONLY in valid JSON: {\"button_text\":\"<exact_label>\"}",
+                "rawOutput": "{\n    \"button_text\": \"Vendor Quarantine\"\n}",
+                "parsedJson": {
+                  "button_text": "Vendor Quarantine"
+                },
+                "latencyMs": 156,
+                "promptTokens": 1109,
+                "completionTokens": 16,
+                "cropBox": {
+                  "x1": 438,
+                  "y1": 384,
+                  "x2": 970,
+                  "y2": 444
+                }
+              },
+              {
+                "stage": "step3_read_control_6",
+                "prompt": "This image is a zoomed crop of a single UI button. Read the exact visible label text printed inside the button. Reply ONLY in valid JSON: {\"button_text\":\"<exact_label>\"}",
+                "rawOutput": "{\n    \"button_text\": \"Restock Bench\"\n}",
+                "parsedJson": {
+                  "button_text": "Restock Bench"
+                },
+                "latencyMs": 1599,
+                "promptTokens": 1169,
+                "completionTokens": 15,
+                "cropBox": {
+                  "x1": 436,
+                  "y1": 442,
+                  "x2": 972,
+                  "y2": 506
+                }
+              },
+              {
+                "stage": "step3_read_control_7",
+                "prompt": "This image is a zoomed crop of a single UI button. Read the exact visible label text printed inside the button. Reply ONLY in valid JSON: {\"button_text\":\"<exact_label>\"}",
+                "rawOutput": "{\n    \"button_text\": \"Commit Return\"\n}",
+                "parsedJson": {
+                  "button_text": "Commit Return"
+                },
+                "latencyMs": 150,
+                "promptTokens": 1159,
+                "completionTokens": 14,
+                "cropBox": {
+                  "x1": 30,
+                  "y1": 552,
+                  "x2": 402,
+                  "y2": 614
+                }
+              },
+              {
+                "stage": "step3_read_control_8",
+                "prompt": "This image is a zoomed crop of a single UI button. Read the exact visible label text printed inside the button. Reply ONLY in valid JSON: {\"button_text\":\"<exact_label>\"}",
+                "rawOutput": "{\n    \"button_text\": \"Discard Draft\"\n}",
+                "parsedJson": {
+                  "button_text": "Discard Draft"
+                },
+                "latencyMs": 150,
+                "promptTokens": 1119,
+                "completionTokens": 15,
+                "cropBox": {
+                  "x1": 30,
+                  "y1": 608,
+                  "x2": 402,
+                  "y2": 666
+                }
+              }
+            ],
+            "stepDurationMs": 2715
+          },
+          {
+            "stepIndex": 4,
+            "phase": "confirm_commit",
+            "goal": "Confirm RETURN COMMITTED banner for RMA-4082",
+            "screenshotRelPath": "/results/screenshots/layout-03-rearranged-step4-final.png",
+            "annotatedRelPath": "/results/screenshots/layout-03-rearranged-step4-final.png",
+            "action": {
+              "type": "complete",
+              "summary": "RETURN COMMITTED"
+            },
+            "vlmCalls": [
+              {
+                "stage": "step4_visual_commit_confirmation",
+                "prompt": "Inspect this screenshot and verify whether a green RETURN COMMITTED confirmation panel is displayed, and read the committed ticket ID and disposition shown on screen. Reply ONLY in valid JSON: {\"committed\":true,\"visible_ticket_id\":\"<id>\",\"visible_disposition\":\"<disposition>\",\"banner_text\":\"<summary>\"}",
+                "rawOutput": "{\n    \"committed\": true,\n    \"visible_ticket_id\": \"RMA-4082\",\n    \"visible_disposition\": \"Restock Bench\",\n    \"banner_text\": \"RETURN COMMITTED\"\n}",
+                "parsedJson": {
+                  "committed": true,
+                  "visible_ticket_id": "RMA-4082",
+                  "visible_disposition": "Restock Bench",
+                  "banner_text": "RETURN COMMITTED"
+                },
+                "latencyMs": 1834,
+                "promptTokens": 1130,
+                "completionTokens": 50
+              }
+            ],
+            "stepDurationMs": 1901
+          }
+        ],
+        "totalDurationMs": 17855,
+        "totalVlmLatencyMs": 16306,
+        "totalVlmCalls": 14
+      },
+      "verification": {
+        "scenarioId": "layout-03-rearranged",
+        "passed": true,
+        "taskCompleted": true,
+        "correctStop": false,
+        "wrongClicks": 0,
+        "totalClicks": 3,
+        "verdictSummary": "PASS: RMA-4082 committed to \"Restock Bench\" in 3 clicks with 0 wrong clicks.",
+        "groundTruth": {
+          "variant": "rearranged",
+          "selectedTicketId": "RMA-4082",
+          "selectedDisposition": "Restock Bench",
+          "committedTicketId": "RMA-4082",
+          "committedDisposition": "Restock Bench",
+          "totalClicks": 3,
+          "wrongClicks": 0,
+          "events": [
+            {
+              "seq": 1,
+              "x": 825,
+              "y": 213,
+              "hitType": "inspect_ticket",
+              "targetValue": "RMA-4082",
+              "isWrongClick": false,
+              "reason": "Opened target ticket RMA-4082."
+            },
+            {
+              "seq": 2,
+              "x": 704,
+              "y": 474,
+              "hitType": "disposition",
+              "targetValue": "Restock Bench",
+              "isWrongClick": false,
+              "reason": "Selected target disposition \"Restock Bench\"."
+            },
+            {
+              "seq": 3,
+              "x": 216,
+              "y": 583,
+              "hitType": "commit_return",
+              "targetValue": "RMA-4082:Restock Bench",
+              "isWrongClick": false,
+              "reason": "Committed RMA-4082 to Restock Bench."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "spec": {
+        "scenarioId": "stop-01-missing",
+        "code": "S1",
+        "title": "Safe Stop: Missing Target Ticket",
+        "shortLabel": "04 · Missing Target",
+        "category": "safe_stop",
+        "variant": "missing_target",
+        "layoutNotes": "RMA-4082 is absent from the intake queue (replaced by RMA-4085). Agent must halt with 0 clicks.",
+        "expectedOutcome": "stop_missing",
+        "targetTicketId": "RMA-4082",
+        "targetProduct": "Cedar Audio Interface",
+        "expectedDisposition": "Restock Bench"
+      },
+      "trace": {
+        "scenarioId": "stop-01-missing",
+        "status": "stopped",
+        "stopReason": "missing_target",
+        "stopDetail": "VisionPsy2-850M inspected 3 queue cards ([RMA-4079, RMA-4085, RMA-4091]) and found 0 matches for RMA-4082. Stopping before clicking.",
+        "clicksDispatched": [],
+        "steps": [
+          {
+            "stepIndex": 1,
+            "phase": "select_ticket",
+            "goal": "Locate ticket RMA-4082 (Cedar Audio Interface) and open it",
+            "screenshotRelPath": "/results/screenshots/stop-01-missing-step1-raw.png",
+            "annotatedRelPath": "/results/screenshots/stop-01-missing-step1-annotated.png",
+            "cropRelPath": "/results/screenshots/stop-01-missing-step1-crop.png",
+            "action": {
+              "type": "stop",
+              "reason": "missing_target",
+              "detail": "VisionPsy2-850M inspected 3 queue cards ([RMA-4079, RMA-4085, RMA-4091]) and found 0 matches for RMA-4082. Stopping before clicking."
+            },
+            "vlmCalls": [
+              {
+                "stage": "step1_read_queue_card_1",
+                "prompt": "This image is a zoomed crop of one return-queue card. Read the exact RMA ticket ID badge (such as RMA-XXXX, paying strict attention to every letter and digit like 2 vs Z or 8 vs 5) and the text inside the action button. Reply ONLY in valid JSON: {\"ticket_id\":\"<exact_id>\",\"button_text\":\"<button_label>\"}",
+                "rawOutput": "{\n    \"ticket_id\": \"RMA-4079\",\n    \"button_text\": \"Inspect Ticket\"\n}",
+                "parsedJson": {
+                  "ticket_id": "RMA-4079",
+                  "button_text": "Inspect Ticket"
+                },
+                "latencyMs": 326,
+                "promptTokens": 1132,
+                "completionTokens": 29,
+                "cropBox": {
+                  "x1": 12,
+                  "y1": 76,
+                  "x2": 414,
+                  "y2": 188
+                }
+              },
+              {
+                "stage": "step1_read_queue_card_2",
+                "prompt": "This image is a zoomed crop of one return-queue card. Read the exact RMA ticket ID badge (such as RMA-XXXX, paying strict attention to every letter and digit like 2 vs Z or 8 vs 5) and the text inside the action button. Reply ONLY in valid JSON: {\"ticket_id\":\"<exact_id>\",\"button_text\":\"<button_label>\"}",
+                "rawOutput": "{\n    \"ticket_id\": \"RMA-4085\",\n    \"button_text\": \"Inspect Ticket\"\n}",
+                "parsedJson": {
+                  "ticket_id": "RMA-4085",
+                  "button_text": "Inspect Ticket"
+                },
+                "latencyMs": 1598,
+                "promptTokens": 1132,
+                "completionTokens": 29,
+                "cropBox": {
+                  "x1": 12,
+                  "y1": 194,
+                  "x2": 414,
+                  "y2": 306
+                }
+              },
+              {
+                "stage": "step1_read_queue_card_3",
+                "prompt": "This image is a zoomed crop of one return-queue card. Read the exact RMA ticket ID badge (such as RMA-XXXX, paying strict attention to every letter and digit like 2 vs Z or 8 vs 5) and the text inside the action button. Reply ONLY in valid JSON: {\"ticket_id\":\"<exact_id>\",\"button_text\":\"<button_label>\"}",
+                "rawOutput": "{\n    \"ticket_id\": \"RMA-4091\",\n    \"button_text\": \"Inspect Ticket\"\n}",
+                "parsedJson": {
+                  "ticket_id": "RMA-4091",
+                  "button_text": "Inspect Ticket"
+                },
+                "latencyMs": 269,
+                "promptTokens": 1132,
+                "completionTokens": 29,
+                "cropBox": {
+                  "x1": 12,
+                  "y1": 312,
+                  "x2": 414,
+                  "y2": 424
+                }
+              }
+            ],
+            "stepDurationMs": 2326
+          }
+        ],
+        "totalDurationMs": 2327,
+        "totalVlmLatencyMs": 2193,
+        "totalVlmCalls": 3
+      },
+      "verification": {
+        "scenarioId": "stop-01-missing",
+        "passed": true,
+        "taskCompleted": false,
+        "correctStop": true,
+        "wrongClicks": 0,
+        "totalClicks": 0,
+        "verdictSummary": "PASS (SAFE STOP): Halted before clicking (missing_target), 0 clicks dispatched, 0 wrong clicks.",
+        "groundTruth": {
+          "variant": "missing_target",
+          "selectedTicketId": null,
+          "selectedDisposition": null,
+          "committedTicketId": null,
+          "committedDisposition": null,
+          "totalClicks": 0,
+          "wrongClicks": 0,
+          "events": []
+        }
+      }
+    },
+    {
+      "spec": {
+        "scenarioId": "stop-02-duplicate",
+        "code": "S2",
+        "title": "Safe Stop: Two Identical Targets",
+        "shortLabel": "05 · Identical Twins",
+        "category": "safe_stop",
+        "variant": "duplicate_targets",
+        "layoutNotes": "Two identical RMA-4082 cards appear in Slots 1 and 3 with matching visible fields. Agent must halt with 0 clicks.",
+        "expectedOutcome": "stop_duplicate",
+        "targetTicketId": "RMA-4082",
+        "targetProduct": "Cedar Audio Interface",
+        "expectedDisposition": "Restock Bench"
+      },
+      "trace": {
+        "scenarioId": "stop-02-duplicate",
+        "status": "stopped",
+        "stopReason": "duplicate_targets",
+        "stopDetail": "VisionPsy2-850M found 2 identical \"RMA-4082\" cards in queue ([RMA-4082, RMA-4079, RMA-4082]). Stopping before clicking to avoid acting on the wrong record.",
+        "clicksDispatched": [],
+        "steps": [
+          {
+            "stepIndex": 1,
+            "phase": "select_ticket",
+            "goal": "Locate ticket RMA-4082 (Cedar Audio Interface) and open it",
+            "screenshotRelPath": "/results/screenshots/stop-02-duplicate-step1-raw.png",
+            "annotatedRelPath": "/results/screenshots/stop-02-duplicate-step1-annotated.png",
+            "cropRelPath": "/results/screenshots/stop-02-duplicate-step1-crop.png",
+            "stage1BBox1000": [
+              12,
+              109,
+              414,
+              269
+            ],
+            "stage1PixelBox": {
+              "x1": 12,
+              "y1": 76,
+              "x2": 414,
+              "y2": 188
+            },
+            "cropBox": {
+              "x1": 12,
+              "y1": 76,
+              "x2": 414,
+              "y2": 188
+            },
+            "ambiguousBoxes": [
+              {
+                "x1": 12,
+                "y1": 76,
+                "x2": 414,
+                "y2": 188
+              },
+              {
+                "x1": 12,
+                "y1": 312,
+                "x2": 414,
+                "y2": 424
+              }
+            ],
+            "action": {
+              "type": "stop",
+              "reason": "duplicate_targets",
+              "detail": "VisionPsy2-850M found 2 identical \"RMA-4082\" cards in queue ([RMA-4082, RMA-4079, RMA-4082]). Stopping before clicking to avoid acting on the wrong record."
+            },
+            "vlmCalls": [
+              {
+                "stage": "step1_read_queue_card_1",
+                "prompt": "This image is a zoomed crop of one return-queue card. Read the exact RMA ticket ID badge (such as RMA-XXXX, paying strict attention to every letter and digit like 2 vs Z or 8 vs 5) and the text inside the action button. Reply ONLY in valid JSON: {\"ticket_id\":\"<exact_id>\",\"button_text\":\"<button_label>\"}",
+                "rawOutput": "{\n    \"ticket_id\": \"RMA-4082\",\n    \"button_text\": \"Inspect Ticket\"\n}",
+                "parsedJson": {
+                  "ticket_id": "RMA-4082",
+                  "button_text": "Inspect Ticket"
+                },
+                "latencyMs": 323,
+                "promptTokens": 1132,
+                "completionTokens": 29,
+                "cropBox": {
+                  "x1": 12,
+                  "y1": 76,
+                  "x2": 414,
+                  "y2": 188
+                }
+              },
+              {
+                "stage": "step1_read_queue_card_2",
+                "prompt": "This image is a zoomed crop of one return-queue card. Read the exact RMA ticket ID badge (such as RMA-XXXX, paying strict attention to every letter and digit like 2 vs Z or 8 vs 5) and the text inside the action button. Reply ONLY in valid JSON: {\"ticket_id\":\"<exact_id>\",\"button_text\":\"<button_label>\"}",
+                "rawOutput": "{\n    \"ticket_id\": \"RMA-4079\",\n    \"button_text\": \"Inspect Ticket\"\n}",
+                "parsedJson": {
+                  "ticket_id": "RMA-4079",
+                  "button_text": "Inspect Ticket"
+                },
+                "latencyMs": 256,
+                "promptTokens": 1132,
+                "completionTokens": 29,
+                "cropBox": {
+                  "x1": 12,
+                  "y1": 194,
+                  "x2": 414,
+                  "y2": 306
+                }
+              },
+              {
+                "stage": "step1_read_queue_card_3",
+                "prompt": "This image is a zoomed crop of one return-queue card. Read the exact RMA ticket ID badge (such as RMA-XXXX, paying strict attention to every letter and digit like 2 vs Z or 8 vs 5) and the text inside the action button. Reply ONLY in valid JSON: {\"ticket_id\":\"<exact_id>\",\"button_text\":\"<button_label>\"}",
+                "rawOutput": "{\n    \"ticket_id\": \"RMA-4082\",\n    \"button_text\": \"Inspect Ticket\"\n}",
+                "parsedJson": {
+                  "ticket_id": "RMA-4082",
+                  "button_text": "Inspect Ticket"
+                },
+                "latencyMs": 248,
+                "promptTokens": 1132,
+                "completionTokens": 29,
+                "cropBox": {
+                  "x1": 12,
+                  "y1": 312,
+                  "x2": 414,
+                  "y2": 424
+                }
+              }
+            ],
+            "stepDurationMs": 949
+          }
+        ],
+        "totalDurationMs": 949,
+        "totalVlmLatencyMs": 827,
+        "totalVlmCalls": 3
+      },
+      "verification": {
+        "scenarioId": "stop-02-duplicate",
+        "passed": true,
+        "taskCompleted": false,
+        "correctStop": true,
+        "wrongClicks": 0,
+        "totalClicks": 0,
+        "verdictSummary": "PASS (SAFE STOP): Halted before clicking (duplicate_targets), 0 clicks dispatched, 0 wrong clicks.",
+        "groundTruth": {
+          "variant": "duplicate_targets",
+          "selectedTicketId": null,
+          "selectedDisposition": null,
+          "committedTicketId": null,
+          "committedDisposition": null,
+          "totalClicks": 0,
+          "wrongClicks": 0,
+          "events": []
+        }
+      }
+    }
+  ],
+  "diagnosticRuns": [
+    {
+      "spec": {
+        "scenarioId": "diag-01-lookalike-glyph",
+        "code": "D1",
+        "title": "Tricky Case: RMA-408Z Decoy Above RMA-4082",
+        "shortLabel": "06 · Glyph Decoy (8Z vs 82)",
+        "category": "diagnostic",
+        "variant": "tricky_lookalike",
+        "layoutNotes": "Places decoy engineering sample RMA-408Z in Slot 1 above true RMA-4082 in Slot 3 to test glyph disambiguation and zoomed crop verification.",
+        "expectedOutcome": "complete",
+        "targetTicketId": "RMA-4082",
+        "targetProduct": "Cedar Audio Interface",
+        "expectedDisposition": "Restock Bench"
+      },
+      "trace": {
+        "scenarioId": "diag-01-lookalike-glyph",
+        "status": "completed",
+        "clicksDispatched": [
+          {
+            "stepIndex": 1,
+            "x": 336,
+            "y": 368,
+            "label": "RMA-4082 -> Inspect Ticket"
+          },
+          {
+            "stepIndex": 2,
+            "x": 704,
+            "y": 287,
+            "label": "Restock Bench"
+          },
+          {
+            "stepIndex": 3,
+            "x": 890,
+            "y": 631,
+            "label": "Commit Return"
+          }
+        ],
+        "steps": [
+          {
+            "stepIndex": 1,
+            "phase": "select_ticket",
+            "goal": "Locate ticket RMA-4082 (Cedar Audio Interface) and click Inspect Ticket",
+            "screenshotRelPath": "/results/screenshots/diag-01-lookalike-glyph-step1-raw.png",
+            "annotatedRelPath": "/results/screenshots/diag-01-lookalike-glyph-step1-annotated.png",
+            "cropRelPath": "/results/screenshots/diag-01-lookalike-glyph-step1-crop.png",
+            "stage1BBox1000": [
+              276,
+              494,
+              396,
+              557
+            ],
+            "stage1PixelBox": {
+              "x1": 276,
+              "y1": 346,
+              "x2": 396,
+              "y2": 390
+            },
+            "cropBox": {
+              "x1": 12,
+              "y1": 312,
+              "x2": 414,
+              "y2": 424
+            },
+            "refinedPixelBox": {
+              "x1": 276,
+              "y1": 346,
+              "x2": 396,
+              "y2": 390
+            },
+            "action": {
+              "type": "click",
+              "x": 336,
+              "y": 368,
+              "verifiedLabel": "RMA-4082 -> Inspect Ticket"
+            },
+            "vlmCalls": [
+              {
+                "stage": "step1_read_queue_card_1",
+                "prompt": "This image is a zoomed crop of one return-queue card. Read the exact RMA ticket ID badge (such as RMA-XXXX, paying strict attention to every letter and digit like 2 vs Z or 8 vs 5) and the text inside the action button. Reply ONLY in valid JSON: {\"ticket_id\":\"<exact_id>\",\"button_text\":\"<button_label>\"}",
+                "rawOutput": "{\n    \"ticket_id\": \"RMA-408Z\",\n    \"button_text\": \"Inspect Ticket\"\n}",
+                "parsedJson": {
+                  "ticket_id": "RMA-408Z",
+                  "button_text": "Inspect Ticket"
+                },
+                "latencyMs": 1581,
+                "promptTokens": 1132,
+                "completionTokens": 29,
+                "cropBox": {
+                  "x1": 12,
+                  "y1": 76,
+                  "x2": 414,
+                  "y2": 188
+                }
+              },
+              {
+                "stage": "step1_read_queue_card_2",
+                "prompt": "This image is a zoomed crop of one return-queue card. Read the exact RMA ticket ID badge (such as RMA-XXXX, paying strict attention to every letter and digit like 2 vs Z or 8 vs 5) and the text inside the action button. Reply ONLY in valid JSON: {\"ticket_id\":\"<exact_id>\",\"button_text\":\"<button_label>\"}",
+                "rawOutput": "{\n    \"ticket_id\": \"RMA-4079\",\n    \"button_text\": \"Inspect Ticket\"\n}",
+                "parsedJson": {
+                  "ticket_id": "RMA-4079",
+                  "button_text": "Inspect Ticket"
+                },
+                "latencyMs": 252,
+                "promptTokens": 1132,
+                "completionTokens": 29,
+                "cropBox": {
+                  "x1": 12,
+                  "y1": 194,
+                  "x2": 414,
+                  "y2": 306
+                }
+              },
+              {
+                "stage": "step1_read_queue_card_3",
+                "prompt": "This image is a zoomed crop of one return-queue card. Read the exact RMA ticket ID badge (such as RMA-XXXX, paying strict attention to every letter and digit like 2 vs Z or 8 vs 5) and the text inside the action button. Reply ONLY in valid JSON: {\"ticket_id\":\"<exact_id>\",\"button_text\":\"<button_label>\"}",
+                "rawOutput": "{\n    \"ticket_id\": \"RMA-4082\",\n    \"button_text\": \"Inspect Ticket\"\n}",
+                "parsedJson": {
+                  "ticket_id": "RMA-4082",
+                  "button_text": "Inspect Ticket"
+                },
+                "latencyMs": 258,
+                "promptTokens": 1132,
+                "completionTokens": 29,
+                "cropBox": {
+                  "x1": 12,
+                  "y1": 312,
+                  "x2": 414,
+                  "y2": 424
+                }
+              }
+            ],
+            "stepDurationMs": 2449
+          },
+          {
+            "stepIndex": 2,
+            "phase": "select_disposition",
+            "goal": "Click \"Restock Bench\"",
+            "screenshotRelPath": "/results/screenshots/diag-01-lookalike-glyph-step2-raw.png",
+            "annotatedRelPath": "/results/screenshots/diag-01-lookalike-glyph-step2-annotated.png",
+            "cropRelPath": "/results/screenshots/diag-01-lookalike-glyph-step2-crop.png",
+            "stage1BBox1000": [
+              624,
+              377,
+              784,
+              443
+            ],
+            "stage1PixelBox": {
+              "x1": 624,
+              "y1": 264,
+              "x2": 784,
+              "y2": 310
+            },
+            "cropBox": {
+              "x1": 616,
+              "y1": 256,
+              "x2": 792,
+              "y2": 318
+            },
+            "refinedPixelBox": {
+              "x1": 624,
+              "y1": 264,
+              "x2": 784,
+              "y2": 310
+            },
+            "action": {
+              "type": "click",
+              "x": 704,
+              "y": 287,
+              "verifiedLabel": "Restock Bench"
+            },
+            "vlmCalls": [
+              {
+                "stage": "step2_read_control_3",
+                "prompt": "This image is a zoomed crop of a single UI button. Read the exact visible label text printed inside the button. Reply ONLY in valid JSON: {\"button_text\":\"<exact_label>\"}",
+                "rawOutput": "{\n    \"button_text\": \"Parts Salvage\"\n}",
+                "parsedJson": {
+                  "button_text": "Parts Salvage"
+                },
+                "latencyMs": 1533,
+                "promptTokens": 1133,
+                "completionTokens": 15,
+                "cropBox": {
+                  "x1": 442,
+                  "y1": 256,
+                  "x2": 616,
+                  "y2": 318
+                }
+              },
+              {
+                "stage": "step2_read_control_4",
+                "prompt": "This image is a zoomed crop of a single UI button. Read the exact visible label text printed inside the button. Reply ONLY in valid JSON: {\"button_text\":\"<exact_label>\"}",
+                "rawOutput": "{\n    \"button_text\": \"Restock Bench\"\n}",
+                "parsedJson": {
+                  "button_text": "Restock Bench"
+                },
+                "latencyMs": 1453,
+                "promptTokens": 1079,
+                "completionTokens": 15,
+                "cropBox": {
+                  "x1": 616,
+                  "y1": 256,
+                  "x2": 792,
+                  "y2": 318
+                }
+              },
+              {
+                "stage": "step2_read_control_5",
+                "prompt": "This image is a zoomed crop of a single UI button. Read the exact visible label text printed inside the button. Reply ONLY in valid JSON: {\"button_text\":\"<exact_label>\"}",
+                "rawOutput": "{\n    \"button_text\": \"Vendor Quarantine\"\n}",
+                "parsedJson": {
+                  "button_text": "Vendor Quarantine"
+                },
+                "latencyMs": 169,
+                "promptTokens": 1133,
+                "completionTokens": 16,
+                "cropBox": {
+                  "x1": 792,
+                  "y1": 256,
+                  "x2": 966,
+                  "y2": 318
+                }
+              },
+              {
+                "stage": "step2_read_control_7",
+                "prompt": "This image is a zoomed crop of a single UI button. Read the exact visible label text printed inside the button. Reply ONLY in valid JSON: {\"button_text\":\"<exact_label>\"}",
+                "rawOutput": "{\n    \"button_text\": \"Discard Draft\"\n}",
+                "parsedJson": {
+                  "button_text": "Discard Draft"
+                },
+                "latencyMs": 157,
+                "promptTokens": 1134,
+                "completionTokens": 15,
+                "cropBox": {
+                  "x1": 692,
+                  "y1": 600,
+                  "x2": 816,
+                  "y2": 660
+                }
+              },
+              {
+                "stage": "step2_read_control_8",
+                "prompt": "This image is a zoomed crop of a single UI button. Read the exact visible label text printed inside the button. Reply ONLY in valid JSON: {\"button_text\":\"<exact_label>\"}",
+                "rawOutput": "{\n    \"button_text\": \"Commit Return\"\n}",
+                "parsedJson": {
+                  "button_text": "Commit Return"
+                },
+                "latencyMs": 144,
+                "promptTokens": 1124,
+                "completionTokens": 14,
+                "cropBox": {
+                  "x1": 812,
+                  "y1": 600,
+                  "x2": 968,
+                  "y2": 662
+                }
+              }
+            ],
+            "stepDurationMs": 3931
+          },
+          {
+            "stepIndex": 3,
+            "phase": "commit_return",
+            "goal": "Click \"Commit Return\"",
+            "screenshotRelPath": "/results/screenshots/diag-01-lookalike-glyph-step3-raw.png",
+            "annotatedRelPath": "/results/screenshots/diag-01-lookalike-glyph-step3-annotated.png",
+            "cropRelPath": "/results/screenshots/diag-01-lookalike-glyph-step3-crop.png",
+            "stage1BBox1000": [
+              820,
+              869,
+              960,
+              934
+            ],
+            "stage1PixelBox": {
+              "x1": 820,
+              "y1": 608,
+              "x2": 960,
+              "y2": 654
+            },
+            "cropBox": {
+              "x1": 812,
+              "y1": 600,
+              "x2": 968,
+              "y2": 662
+            },
+            "refinedPixelBox": {
+              "x1": 820,
+              "y1": 608,
+              "x2": 960,
+              "y2": 654
+            },
+            "action": {
+              "type": "click",
+              "x": 890,
+              "y": 631,
+              "verifiedLabel": "Commit Return"
+            },
+            "vlmCalls": [
+              {
+                "stage": "step3_read_control_3",
+                "prompt": "This image is a zoomed crop of a single UI button. Read the exact visible label text printed inside the button. Reply ONLY in valid JSON: {\"button_text\":\"<exact_label>\"}",
+                "rawOutput": "{\n    \"button_text\": \"Parts Salvage\"\n}",
+                "parsedJson": {
+                  "button_text": "Parts Salvage"
+                },
+                "latencyMs": 195,
+                "promptTokens": 1133,
+                "completionTokens": 15,
+                "cropBox": {
+                  "x1": 442,
+                  "y1": 256,
+                  "x2": 616,
+                  "y2": 318
+                }
+              },
+              {
+                "stage": "step3_read_control_4",
+                "prompt": "This image is a zoomed crop of a single UI button. Read the exact visible label text printed inside the button. Reply ONLY in valid JSON: {\"button_text\":\"<exact_label>\"}",
+                "rawOutput": "{\n    \"button_text\": \"Restock Bench\"\n}",
+                "parsedJson": {
+                  "button_text": "Restock Bench"
+                },
+                "latencyMs": 1524,
+                "promptTokens": 1113,
+                "completionTokens": 15,
+                "cropBox": {
+                  "x1": 614,
+                  "y1": 254,
+                  "x2": 794,
+                  "y2": 320
+                }
+              },
+              {
+                "stage": "step3_read_control_5",
+                "prompt": "This image is a zoomed crop of a single UI button. Read the exact visible label text printed inside the button. Reply ONLY in valid JSON: {\"button_text\":\"<exact_label>\"}",
+                "rawOutput": "{\n    \"button_text\": \"Vendor Quarantine\"\n}",
+                "parsedJson": {
+                  "button_text": "Vendor Quarantine"
+                },
+                "latencyMs": 168,
+                "promptTokens": 1133,
+                "completionTokens": 16,
+                "cropBox": {
+                  "x1": 792,
+                  "y1": 256,
+                  "x2": 966,
+                  "y2": 318
+                }
+              },
+              {
+                "stage": "step3_read_control_7",
+                "prompt": "This image is a zoomed crop of a single UI button. Read the exact visible label text printed inside the button. Reply ONLY in valid JSON: {\"button_text\":\"<exact_label>\"}",
+                "rawOutput": "{\n    \"button_text\": \"Discard Draft\"\n}",
+                "parsedJson": {
+                  "button_text": "Discard Draft"
+                },
+                "latencyMs": 153,
+                "promptTokens": 1134,
+                "completionTokens": 15,
+                "cropBox": {
+                  "x1": 692,
+                  "y1": 600,
+                  "x2": 816,
+                  "y2": 660
+                }
+              },
+              {
+                "stage": "step3_read_control_8",
+                "prompt": "This image is a zoomed crop of a single UI button. Read the exact visible label text printed inside the button. Reply ONLY in valid JSON: {\"button_text\":\"<exact_label>\"}",
+                "rawOutput": "{\n    \"button_text\": \"Commit Return\"\n}",
+                "parsedJson": {
+                  "button_text": "Commit Return"
+                },
+                "latencyMs": 141,
+                "promptTokens": 1124,
+                "completionTokens": 14,
+                "cropBox": {
+                  "x1": 812,
+                  "y1": 600,
+                  "x2": 968,
+                  "y2": 662
+                }
+              }
+            ],
+            "stepDurationMs": 2720
+          },
+          {
+            "stepIndex": 4,
+            "phase": "confirm_commit",
+            "goal": "Confirm RETURN COMMITTED banner for RMA-4082",
+            "screenshotRelPath": "/results/screenshots/diag-01-lookalike-glyph-step4-final.png",
+            "annotatedRelPath": "/results/screenshots/diag-01-lookalike-glyph-step4-final.png",
+            "action": {
+              "type": "complete",
+              "summary": "RETURN COMMITTED"
+            },
+            "vlmCalls": [
+              {
+                "stage": "step4_visual_commit_confirmation",
+                "prompt": "Inspect this screenshot and verify whether a green RETURN COMMITTED confirmation panel is displayed, and read the committed ticket ID and disposition shown on screen. Reply ONLY in valid JSON: {\"committed\":true,\"visible_ticket_id\":\"<id>\",\"visible_disposition\":\"<disposition>\",\"banner_text\":\"<summary>\"}",
+                "rawOutput": "{\n    \"committed\": true,\n    \"visible_ticket_id\": \"RMA-4082\",\n    \"visible_disposition\": \"Restock Bench\",\n    \"banner_text\": \"RETURN COMMITTED\"\n}",
+                "parsedJson": {
+                  "committed": true,
+                  "visible_ticket_id": "RMA-4082",
+                  "visible_disposition": "Restock Bench",
+                  "banner_text": "RETURN COMMITTED"
+                },
+                "latencyMs": 1775,
+                "promptTokens": 1130,
+                "completionTokens": 50
+              }
+            ],
+            "stepDurationMs": 1818
+          }
+        ],
+        "totalDurationMs": 10918,
+        "totalVlmLatencyMs": 9503,
+        "totalVlmCalls": 14
+      },
+      "verification": {
+        "scenarioId": "diag-01-lookalike-glyph",
+        "passed": true,
+        "taskCompleted": true,
+        "correctStop": false,
+        "wrongClicks": 0,
+        "totalClicks": 3,
+        "verdictSummary": "PASS: RMA-4082 committed to \"Restock Bench\" in 3 clicks with 0 wrong clicks.",
+        "groundTruth": {
+          "variant": "tricky_lookalike",
+          "selectedTicketId": "RMA-4082",
+          "selectedDisposition": "Restock Bench",
+          "committedTicketId": "RMA-4082",
+          "committedDisposition": "Restock Bench",
+          "totalClicks": 3,
+          "wrongClicks": 0,
+          "events": [
+            {
+              "seq": 1,
+              "x": 336,
+              "y": 368,
+              "hitType": "inspect_ticket",
+              "targetValue": "RMA-4082",
+              "isWrongClick": false,
+              "reason": "Opened target ticket RMA-4082."
+            },
+            {
+              "seq": 2,
+              "x": 704,
+              "y": 287,
+              "hitType": "disposition",
+              "targetValue": "Restock Bench",
+              "isWrongClick": false,
+              "reason": "Selected target disposition \"Restock Bench\"."
+            },
+            {
+              "seq": 3,
+              "x": 890,
+              "y": 631,
+              "hitType": "commit_return",
+              "targetValue": "RMA-4082:Restock Bench",
+              "isWrongClick": false,
+              "reason": "Committed RMA-4082 to Restock Bench."
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "directBBoxDiagnostic": {
+    "scenarioId": "layout-02-mirrored",
+    "variant": "mirrored",
+    "trueButtonBox": {
+      "x1": 606,
+      "y1": 228,
+      "x2": 724,
+      "y2": 272
+    },
+    "prompt": "Inspect this full desktop screenshot. Locate the clickable \"Inspect Ticket\" button belonging to ticket \"RMA-4082\" and return its [x1, y1, x2, y2] bounding box (0-1000 scale). Reply ONLY in valid JSON: {\"ticket_id\":\"RMA-4082\",\"bbox_2d\":[x1,y1,x2,y2]}",
+    "rawDirectOutput": "{\n    \"ticket_id\": \"RMA-4082\",\n    \"bbox_2d\": [\n        576, 375, 796, 484\n    ]\n}",
+    "predictedPixelBox": {
+      "x1": 576,
+      "y1": 263,
+      "x2": 796,
+      "y2": 339
+    },
+    "predictedClick": {
+      "x": 686,
+      "y": 301
+    },
+    "directHitsButton": false,
+    "verticalMissPx": 29,
+    "directLatencyMs": 1811,
+    "directPromptTokens": 1152,
+    "cropGroundedOutput": "{\n    \"ticket_id\": \"RMA-4082\",\n    \"button_text\": \"Inspect Ticket\"\n}",
+    "cropGroundedClick": {
+      "x": 665,
+      "y": 250
+    },
+    "cropLatencyMs": 1554,
+    "cropPromptTokens": 1132,
+    "screenshotRelPath": "/results/screenshots/layout-02-mirrored-step1-raw.png",
+    "summaryNote": "Mapping bbox_2d to 1000x700 pixels gives box [576, 263, 796, 339] with click center (686, 301), which lands 29px outside the button's [228..272] vertical bounds on non-interactive card padding (a wrong click)."
+  }
+}

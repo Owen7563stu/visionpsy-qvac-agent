@@ -1,0 +1,40 @@
+{
+  "name": "docksight-visionpsy",
+  "version": "1.0.0",
+  "private": false,
+  "license": "MIT",
+  "description": "DockSight: Local screenshot Computer Use agent and cross-layout grounding workbench powered by QVAC VisionPsy2-850M.",
+  "scripts": {
+    "dev": "next dev --port 3520",
+    "build": "next build",
+    "start": "next start --port 3520",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "setup:models": "node scripts/download-models.mjs",
+    "bench": "tsx scripts/run-benchmark.ts",
+    "audit:humanizer": "node scripts/humanizer-audit.mjs",
+    "test:e2e": "node scripts/e2e-workbench.mjs"
+  },
+  "dependencies": {
+    "lucide-react": "^0.487.0",
+    "next": "^15.3.2",
+    "pngjs": "^7.0.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.5",
+    "@types/node": "^22.13.10",
+    "@types/pngjs": "^6.0.5",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "playwright-core": "^1.52.0",
+    "tailwindcss": "^4.1.5",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.8"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

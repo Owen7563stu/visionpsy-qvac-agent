@@ -1,0 +1,17 @@
+# Dependencies & build output
+node_modules/
+.next/
+out/
+tsconfig.tsbuildinfo
+next-env.d.ts
+
+# Local GGUF model weights (downloaded via npm run setup:models)
+models/
+*.gguf
+
+# Local env & OS files
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log
